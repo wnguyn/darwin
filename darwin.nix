@@ -61,11 +61,12 @@
     lua-language-server
     nil
     nixd
-    opencode
+    sioyek
     pkg-config
     ripgrep
     rust-analyzer
     verilator
+    platformio-core
     keepassxc
     rustc
     skhd
