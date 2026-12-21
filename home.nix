@@ -166,29 +166,19 @@
   };
 
 
+  programs.zsh.enable = true;
+
   programs.starship = {
     enable = true;
     enableFishIntegration = true;
-    settings = {
-      format = "$directory$git_branch$git_status$nix_shell$cmd_duration$status$line_break$character";
-      directory.style = "bold #80a0ff";
-      git_branch = {
-        symbol = "⎇ ";
-        style = "bold #d183e8";
-      };
-      git_status.style = "bold yellow";
-      nix_shell.symbol = "nix ";
-      cmd_duration.min_time = 1000;
-      status = {
-        disabled = false;
-        format = "[exit $status](bold red) ";
-      };
-      character = {
-        success_symbol = "[❯](bold #8cc85f)";
-        error_symbol = "[❯](bold #ff5454)";
-      };
-    };
+    enableZshIntegration = true;
   };
+
+  xdg.configFile."starship.toml".source =
+    pkgs.runCommand "catppuccin-powerline.toml" {} ''
+      ${pkgs.starship}/bin/starship preset catppuccin-powerline \
+        | sed 's/^show_notifications = true$/show_notifications = false/' > "$out"
+    '';
 
   programs.fish = {
     enable = true;

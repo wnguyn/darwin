@@ -15,18 +15,6 @@
   nix.optimise.automatic = true;
   nixpkgs.config.allowUnfree = true;
 
-  nixpkgs.overlays = [
-    (final: prev: {
-      verilator = prev.verilator.overrideAttrs (old: {
-        postPatch =
-          (old.postPatch or "")
-          + ''
-            substituteInPlace src/flexfix \
-              --replace-fail 'if platform.system() == "Darwin":' 'if False:'
-          '';
-      });
-    })
-  ];
 
   networking.hostName = "darwin";
   time.timeZone = "America/Chicago";
@@ -63,9 +51,7 @@
     nixd
     sioyek
     pkg-config
-    ripgrep
     rust-analyzer
-    verilator
     platformio-core
     keepassxc
     rustc
@@ -73,7 +59,6 @@
     tinymist
     typst
     wget
-    zed-editor
   ];
 
   fonts.packages = with pkgs; [
@@ -109,25 +94,16 @@
     ];
 
     casks = [
-      "microsoft-teams"
       "aerospace"
-      "cassette"
-      "sonora"
+      "mole"
       "desktoppr"
       "helium-browser"
-      "kde-connect"
       "jellyfin-media-player"
       "firefox"
-      "cmux"
       "gimp"
       "beeper"
       "kicad"
       "font-lexend"
-      # "okular" # installed manually; imperfect on macOS
-      "kitty"
-      "obsidian"
-      "prismlauncher"
-      "qbittorrent"
       "roblox"
       "raycast"
       "tailscale"

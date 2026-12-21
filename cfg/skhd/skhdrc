@@ -6,7 +6,7 @@ alt - f : open -a Finder
 alt - c : open -a KeePassXC
 alt - s : open -a Pawse
 alt - w : osascript -e 'tell application "System Events" to tell (first process whose frontmost is true) to click menu item "Zoom" of menu "Window" of menu bar 1'
-alt - z : open -a Okular
+alt - z : /run/current-system/sw/bin/sioyek
 alt - left : aerospace move left
 alt - right : aerospace move right
 alt - up : aerospace fullscreen
