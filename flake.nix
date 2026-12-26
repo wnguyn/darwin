@@ -8,6 +8,10 @@
       url = "github:LnL7/nix-darwin";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    nixcord = {
+        url = "github:4evy/nixcord";
+        inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     home-manager = {
       url = "github:nix-community/home-manager";
@@ -15,10 +19,11 @@
     };
 
 
+    suz.url = "github:wnguyn/suz";
     nix-homebrew.url = "github:zhaofengli-wip/nix-homebrew";
   };
 
-  outputs = inputs@{ nixpkgs, nix-darwin, home-manager,  nix-homebrew, ... }:
+  outputs = inputs@{ nixpkgs, nix-darwin, nixcord,  home-manager,  nix-homebrew, ... }:
   let
     username = "darwin";
     system = "aarch64-darwin";
@@ -28,6 +33,7 @@
       inherit system;
       specialArgs = { inherit inputs username; };
       modules = [
+        inputs.nixcord.darwinModules.nixcord
         nix-homebrew.darwinModules.nix-homebrew
         {
           nix-homebrew = {

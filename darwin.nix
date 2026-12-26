@@ -1,10 +1,10 @@
 {
   pkgs,
+  inputs,
   lib,
   username,
   ...
 }:
-
 {
   nix.settings.experimental-features = [
     "nix-command"
@@ -56,10 +56,39 @@
     keepassxc
     rustc
     skhd
+    (inputs.suz.packages.${pkgs.stdenv.hostPlatform.system}.suz.overrideAttrs (old: {
+      # Use the silent clock in tests so CoreAudio discovery can't stall the Nix build.
+      postPatch = (old.postPatch or "") + ''
+        substituteInPlace src/media/audio.rs \
+          --replace-fail 'let sink: Option<MixerDeviceSink> = match' \
+            '#[cfg(test)]
+          let sink: Option<MixerDeviceSink> = None;
+          #[cfg(not(test))]
+          let sink: Option<MixerDeviceSink> = match'
+      '';
+    }))
     tinymist
     typst
     wget
   ];
+  programs.nixcord = {
+    enable = true;
+    user = username;
+    discord.phoenix = {
+      enable = true;
+      clientMod = "sunbird";
+      sunbird.package = inputs.nixcord.packages.${pkgs.stdenv.hostPlatform.system}.sunbird.overrideAttrs (old: {
+        patches = map (patch:
+          if baseNameOf patch == "external-launcher.patch" then
+            pkgs.writeText "external-launcher.patch" (builtins.replaceStrings
+              [ " static NOTIFICATION_HANDLER: OnceLock<fn(&str, &str)> = OnceLock::new();" ]
+              [ " /// Shows the image at `icon` as the app's icon, or the install's own for" ]
+              (builtins.readFile patch))
+          else patch
+        ) old.patches;
+      });
+    };
+  };
 
   fonts.packages = with pkgs; [
     dejavu_fonts
@@ -107,7 +136,6 @@
       "roblox"
       "raycast"
       "tailscale"
-      "vesktop"
       "zed"
       "codex"
       "syncthing-app"
